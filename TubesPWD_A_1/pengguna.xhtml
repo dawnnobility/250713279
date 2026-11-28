@@ -1,0 +1,79 @@
+                <div class="kepala">
+                    <div class="judul">
+                        <h1>Pengguna</h1>
+                        <p class="keterangan"><?php echo e($keterangan_halaman); ?></p>
+                    </div>
+                </div>
+
+                <?php foreach ($pesan_flash as $pesan) { ?>
+                <div class="pesan pesan-<?php echo e($pesan["jenis"]); ?>">
+                    <span class="tanda-pesan">i</span>
+                    <?php echo e($pesan["pesan"]); ?>
+                </div>
+                <?php } ?>
+
+                <div class="panel">
+                    <div class="panel-kepala">
+                        <h2>Akun terdaftar</h2>
+                        <span class="tautan"><?php echo count($daftar); ?> akun</span>
+                    </div>
+                    <div class="gulir-tabel">
+                        <table class="tabel">
+                            <tr>
+                                <th>Nama dan akun</th>
+                                <th>Peran dan status</th>
+                                <th class="kanan">Laporan</th>
+                                <th></th>
+                            </tr>
+                            <?php foreach ($daftar as $akun) { ?>
+                            <tr>
+                                <td>
+                                    <span class="utama"><?php echo e($akun["nama"]); ?></span>
+                                    <span class="sub-baris"><?php echo e($akun["username"]); ?> &#183; <?php echo e($akun["email"]); ?></span>
+                                </td>
+                                <td>
+                                    <form action="<?php echo tindakan("pengguna"); ?>" method="post" class="form-peran">
+                                        <div class="isi-peran">
+                                            <?php echo csrf_field(); ?>
+                                            <input type="hidden" name="aksi" id="aksi-simpan-<?php echo (int) $akun["id"]; ?>" value="simpan" />
+                                            <input type="hidden" name="id" id="peran-<?php echo (int) $akun["id"]; ?>" value="<?php echo (int) $akun["id"]; ?>" />
+                                            <select name="role" id="role-<?php echo (int) $akun["id"]; ?>" class="select select-kecil">
+                                                <option value="pelapor"<?php echo $akun["role"] === "pelapor" ? " selected=\"selected\"" : ""; ?>>Pelapor</option>
+                                                <option value="teknisi"<?php echo $akun["role"] === "teknisi" ? " selected=\"selected\"" : ""; ?>>Teknisi</option>
+                                                <option value="admin"<?php echo $akun["role"] === "admin" ? " selected=\"selected\"" : ""; ?>>Admin</option>
+                                            </select>
+                                            <label class="cek-kecil">
+                                                <input type="checkbox" name="aktif" id="aktif-<?php echo (int) $akun["id"]; ?>" value="1"<?php echo (int) $akun["aktif"] === 1 ? " checked=\"checked\"" : ""; ?> /> Aktif
+                                            </label>
+                                            <button type="submit" class="btn btn-kecil btn-garis">Simpan</button>
+                                        </div>
+                                    </form>
+                                    <?php if ((int) $akun["id"] === (int) $pengguna["id"]) { ?>
+                                    <span class="teks-kecil teks-redup">Akun Anda</span>
+                                    <?php } ?>
+                                </td>
+                                <td class="kanan">
+                                    <?php echo (int) $akun["sebagai_pelapor"]; ?>
+                                    <span class="sub-baris"><?php echo (int) $akun["sebagai_teknisi"]; ?> tugas</span>
+                                </td>
+                                <td class="kanan">
+                                    <?php if ((int) $akun["id"] !== (int) $pengguna["id"]) { ?>
+                                    <form action="<?php echo tindakan("pengguna"); ?>" method="post"
+                                          title="Hapus akun <?php echo e($akun["username"]); ?>?">
+                                        <div>
+                                            <?php echo csrf_field(); ?>
+                                            <input type="hidden" name="aksi" id="aksi-hapus-<?php echo (int) $akun["id"]; ?>" value="hapus" />
+                                            <input type="hidden" name="id" id="hapus-akun-<?php echo (int) $akun["id"]; ?>" value="<?php echo (int) $akun["id"]; ?>" />
+                                            <button type="submit" class="tautan-hapus">Hapus</button>
+                                        </div>
+                                    </form>
+                                    <?php } ?>
+                                </td>
+                            </tr>
+                            <?php } ?>
+                        </table>
+                    </div>
+                </div>
+
+                <p class="teks-kecil teks-redup">Menurunkan peran admin atau menonaktifkan akun
+                    dapat memutus akses ke alur tiket. Pastikan ada admin lain yang aktif.</p>

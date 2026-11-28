@@ -1,0 +1,201 @@
+                <p class="remah">
+                    <a href="<?php echo halaman("laporan"); ?>">Laporan</a>
+                    <span class="pemisah">/</span>
+                    <span class="mono"><?php echo e($laporan["kode"]); ?></span>
+                </p>
+
+                <div class="kepala">
+                    <div class="judul">
+                        <h1><?php echo e($laporan["judul"]); ?></h1>
+                        <p class="keterangan">
+                            <?php echo e(lokasi_laporan($laporan)); ?>
+                            &#160;|&#160; Dilaporkan <?php echo e(tanggal_indo($laporan["dibuat"])); ?>
+                        </p>
+                    </div>
+                    <div class="aksi">
+                        <a class="btn btn-garis" href="<?php echo halaman("laporan"); ?>">Kembali ke daftar</a>
+                    </div>
+                </div>
+
+                <?php foreach ($pesan_flash as $pesan) { ?>
+                <div class="pesan pesan-<?php echo e($pesan["jenis"]); ?>">
+                    <span class="tanda-pesan">i</span>
+                    <?php echo e($pesan["pesan"]); ?>
+                </div>
+                <?php } ?>
+
+                <div class="baris">
+                    <div class="kolom k-66">
+
+                        <div class="tiket">
+                            <div class="tiket-atas">
+                                <span class="kode"><?php echo e($laporan["kode"]); ?></span>
+                                <span class="status-di">
+                                    <span class="tanda">
+                                        <span class="kotak"></span><?php echo status_label($laporan["status"]); ?>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="tiket-isi">
+                                <p class="uraian"><?php echo nl2br(e($laporan["deskripsi"])); ?></p>
+
+                                <div class="foto-laporan">
+                                    <span class="teks-kecil teks-redup">Foto kondisi belum tersedia.</span>
+                                </div>
+
+                                <div class="lokasi-laporan">
+                                    <span class="judul-kecil">Lokasi</span>
+                                    <p><?php echo e(lokasi_laporan($laporan)); ?></p>
+                                    <p class="teks-kecil teks-redup">Titik peta belum tersedia.</p>
+                                </div>
+                            </div>
+                            <div class="tiket-kaki">
+                                <span class="kiri">Pelapor: <?php echo e($laporan["nama_pelapor"]); ?></span>
+                                <span class="kanan">Prioritas: <?php echo e($laporan["prioritas"]); ?></span>
+                            </div>
+                        </div>
+
+                        <div class="panel riwayat-panel">
+                            <div class="panel-kepala">
+                                <h2>Riwayat penanganan</h2>
+                                <span class="tautan">Belum tersedia</span>
+                            </div>
+                            <div class="panel-isi">
+                                <p class="teks-kecil teks-redup">Riwayat penanganan belum diimplementasi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kolom k-34">
+                        <div class="panel">
+                            <div class="panel-kepala">
+                                <h2>Keterangan tiket</h2>
+                                <span class="tautan"><a href="#salin" id="salin-kode" title="<?php echo e($laporan["kode"]); ?>">Salin kode</a></span>
+                            </div>
+                            <div class="panel-isi">
+                                <ul class="meta">
+                                    <li><span class="k">Status</span><span class="v"><span class="tanda <?php echo status_kelas($laporan["status"]); ?>"><span class="kotak"></span><?php echo status_label($laporan["status"]); ?></span></span></li>
+                                    <li><span class="k">Prioritas</span><span class="v"><?php echo e($laporan["prioritas"]); ?></span></li>
+                                    <li><span class="k">Pelapor</span><span class="v"><?php echo e($laporan["nama_pelapor"]); ?></span></li>
+                                    <li><span class="k">Teknisi</span><span class="v"><?php echo $laporan["nama_teknisi"] !== null ? e($laporan["nama_teknisi"]) : "<span class=\"teks-redup\">Belum ada teknisi</span>"; ?></span></li>
+                                    <li><span class="k">Fasilitas</span><span class="v"><?php echo $laporan["gedung"] !== null ? e($laporan["gedung"]) : "Tidak tercatat"; ?><br /><span class="teks-kecil teks-redup">Lantai <?php echo e($laporan["lantai"]); ?></span></span></li>
+                                    <li><span class="k">Nomor ruang</span><span class="v"><?php echo e($laporan["nomor_ruang"]); ?></span></li>
+                                    <li><span class="k">Diperbarui</span><span class="v"><?php echo e(tanggal_indo($laporan["diperbarui"])); ?></span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <?php if ($pengguna["role"] === "admin" && ($bisa_verifikasi || $bisa_tolak)) { ?>
+                        <div class="panel">
+                            <div class="panel-kepala">
+                                <h2>Tindakan admin</h2>
+                            </div>
+                            <div class="panel-isi">
+
+                                <?php if ($bisa_verifikasi) { ?>
+                                <form action="<?php echo tindakan("laporan-detail"); ?>" method="post" class="aksi-tiket">
+                                    <div class="field">
+                                        <?php echo csrf_field(); ?>
+                                        <input type="hidden" name="id" id="id-verifikasi" value="<?php echo (int) $laporan["id"]; ?>" />
+                                        <input type="hidden" name="aksi" id="aksi-verifikasi" value="verifikasi" />
+                                        <label for="catatan-verifikasi">Catatan verifikasi</label>
+                                        <textarea name="catatan" id="catatan-verifikasi" class="textarea" rows="3" cols="30"></textarea>
+                                    </div>
+                                    <p><button type="submit" class="btn btn-penuh">Verifikasi laporan</button></p>
+                                </form>
+                                <?php } ?>
+
+                                <?php if ($bisa_tolak) { ?>
+                                <form action="<?php echo tindakan("laporan-detail"); ?>" method="post" class="aksi-tiket"
+                                      title="Tolak laporan ini? Pelapor akan melihat alasannya.">
+                                    <div class="field">
+                                        <?php echo csrf_field(); ?>
+                                        <input type="hidden" name="id" id="id-tolak" value="<?php echo (int) $laporan["id"]; ?>" />
+                                        <input type="hidden" name="aksi" id="aksi-tolak" value="tolak" />
+                                        <label for="catatan-tolak">Alasan penolakan <span class="wajib">*</span></label>
+                                        <textarea name="catatan" id="catatan-tolak" class="textarea" rows="3" cols="30"></textarea>
+                                    </div>
+                                    <p><button type="submit" class="btn btn-bahaya btn-penuh">Tolak laporan</button></p>
+                                </form>
+                                <?php } ?>
+                            </div>
+                        </div>
+                        <?php } ?>
+
+                        <?php if ($bisa_klaim) { ?>
+                        <div class="panel">
+                            <div class="panel-kepala">
+                                <h2>Ambil tiket</h2>
+                            </div>
+                            <div class="panel-isi">
+                                <p class="teks-kecil teks-redup">Tiket ini belum dimiliki teknisi. Menekan tombol
+                                    akan mencatat Anda sebagai teknisi.</p>
+                                <form action="<?php echo tindakan("laporan-detail"); ?>" method="post" class="aksi-tiket">
+                                    <div class="field">
+                                        <?php echo csrf_field(); ?>
+                                        <input type="hidden" name="id" id="id-mulai" value="<?php echo (int) $laporan["id"]; ?>" />
+                                        <input type="hidden" name="aksi" id="aksi-mulai" value="mulai" />
+                                        <label for="catatan-mulai">Catatan awal</label>
+                                        <textarea name="catatan" id="catatan-mulai" class="textarea" rows="3" cols="30"></textarea>
+                                    </div>
+                                    <p><button type="submit" class="btn btn-penuh">Mulai pengerjaan</button></p>
+                                </form>
+                            </div>
+                        </div>
+                        <?php } ?>
+
+                        <?php if ($bisa_selesai) { ?>
+                        <div class="panel">
+                            <div class="panel-kepala">
+                                <h2>Selesaikan tugas</h2>
+                            </div>
+                            <div class="panel-isi">
+                                <form action="<?php echo tindakan("laporan-detail"); ?>" method="post" class="aksi-tiket"
+                                      id="form-selesai" title="Tutup tiket ini sebagai selesai?">
+                                    <div class="field">
+                                        <?php echo csrf_field(); ?>
+                                        <input type="hidden" name="id" id="id-selesai" value="<?php echo (int) $laporan["id"]; ?>" />
+                                        <input type="hidden" name="aksi" id="aksi-selesai" value="selesai" />
+                                        <label for="catatan-selesai">Catatan pekerjaan <span class="wajib">*</span></label>
+                                        <textarea name="catatan" id="catatan-selesai" class="textarea" rows="4" cols="30"></textarea>
+                                        <p class="galat-teks" id="galat-selesai"></p>
+                                    </div>
+                                    <p><button type="submit" class="btn btn-penuh">Tandai selesai</button></p>
+                                </form>
+                            </div>
+                        </div>
+                        <?php } ?>
+
+                        <?php if ($pemilik && $laporan["status"] === "baru") { ?>
+                        <div class="panel">
+                            <div class="panel-kepala">
+                                <h2>Tiket saya</h2>
+                            </div>
+                            <div class="panel-isi">
+                                <p class="teks-kecil teks-redup">Tiket yang belum diverifikasi dapat dibatalkan
+                                    bila laporan dibuat keliru.</p>
+                                <form action="<?php echo tindakan("laporan-detail"); ?>" method="post"
+                                      title="Hapus tiket ini? Tindakan tidak dapat dibatalkan.">
+                                    <p>
+                                        <?php echo csrf_field(); ?>
+                                        <input type="hidden" name="id" id="id-hapus" value="<?php echo (int) $laporan["id"]; ?>" />
+                                        <input type="hidden" name="aksi" id="aksi-hapus" value="hapus" />
+                                        <button type="submit" class="btn btn-bahaya btn-penuh">Batalkan tiket</button>
+                                    </p>
+                                </form>
+                            </div>
+                        </div>
+                        <?php } ?>
+
+                        <?php if ($laporan["status"] === "selesai" || $laporan["status"] === "ditolak") { ?>
+                        <div class="panel">
+                            <div class="panel-kepala">
+                                <h2>Tiket ditutup</h2>
+                            </div>
+                            <div class="panel-isi">
+                                <p class="teks-kecil teks-redup">Tiket sudah ditutup. Tidak ada tindakan lanjutan.</p>
+                            </div>
+                        </div>
+                        <?php } ?>
+                    </div>
+                </div>

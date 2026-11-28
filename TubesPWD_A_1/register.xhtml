@@ -1,0 +1,115 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daftar akun - SIGAP UAJY</title>
+    <link rel="stylesheet" type="text/css" href="<?php echo e(aset("css/register.css")); ?>" />
+</head>
+<body class="masuk">
+
+<div id="kerangka-masuk" class="lebar">
+    <div id="panel-merek">
+        <div class="plat">
+            <img src="<?php echo e(aset("images/logo-uajy-vertical-stack.png")); ?>"
+                 alt="Universitas Atma Jaya Yogyakarta" width="148" height="73" />
+        </div>
+        <h2>Akun kampus untuk melapor dan memantau.</h2>
+        <p>Satu akun menghubungkan seluruh tiket yang Anda buat, lengkap dengan
+            riwayat dan catatan teknisi.</p>
+        <ul class="daftar-cek">
+            <li>Username dan email unik</li>
+            <li>Kata sandi disimpan dalam bentuk hash</li>
+            <li>Foto profil dapat diunggah kemudian</li>
+        </ul>
+        <p class="kaki-panel">SIGAP &#183; Biro Sarana dan Prasarana<br />
+            Universitas Atma Jaya Yogyakarta</p>
+    </div>
+
+    <div id="panel-form">
+        <p class="tautan-beranda"><a href="<?php echo halaman("index"); ?>">&#8592; Kembali ke halaman utama</a></p>
+        <h1>Daftar akun baru</h1>
+        <p class="pembuka">Isi data berikut. Kolom bertanda <span class="wajib">*</span> wajib diisi.</p>
+
+        <?php foreach ($pesan_flash as $pesan) { ?>
+        <div class="pesan pesan-<?php echo e($pesan["jenis"]); ?>">
+            <span class="tanda-pesan">i</span>
+            <?php echo e($pesan["pesan"]); ?>
+        </div>
+        <?php } ?>
+
+        <form action="<?php echo tindakan("register"); ?>" method="post" id="form-daftar">
+            <fieldset>
+                <legend>Identitas</legend>
+                <p class="bantuan-legend">Nama lengkap akan tampil pada tiket dan catatan penanganan.</p>
+
+                <div class="field">
+                    <?php echo csrf_field(); ?>
+                    <input type="hidden" name="daftar_username" id="daftar-username"
+                           value="<?php echo e(implode("|", $daftar_username)); ?>" />
+                    <input type="hidden" name="daftar_email" id="daftar-email"
+                           value="<?php echo e(implode("|", $daftar_email)); ?>" />
+                    <label for="nama">Nama lengkap <span class="wajib">*</span></label>
+                    <input type="text" name="nama" id="nama" class="input" maxlength="100" size="40" />
+                    <p class="galat-teks" id="galat-nama"></p>
+                </div>
+
+                <div class="dua-kolom">
+                    <div class="field">
+                        <label for="username">Username <span class="wajib">*</span></label>
+                        <input type="text" name="username" id="username" class="input"
+                               maxlength="40" size="20" />
+                        <p class="bantuan">Huruf, angka, dan garis bawah. Minimal 4 karakter.</p>
+                        <p class="galat-teks" id="galat-username"></p>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email <span class="wajib">*</span></label>
+                        <input type="text" name="email" id="email" class="input"
+                               maxlength="120" size="30" />
+                        <p class="bantuan">Gunakan email kampus atau email aktif.</p>
+                        <p class="galat-teks" id="galat-email"></p>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Kata sandi</legend>
+                <p class="bantuan-legend">Minimal 8 karakter. Kata sandi disimpan sebagai hash satu arah.</p>
+
+                <div class="dua-kolom">
+                    <div class="field">
+                        <label for="password">Kata sandi <span class="wajib">*</span></label>
+                        <input type="password" name="password" id="password" class="input"
+                               maxlength="72" size="24" />
+                        <p class="galat-teks" id="galat-password"></p>
+                    </div>
+                    <div class="field">
+                        <label for="password2">Ulangi kata sandi <span class="wajib">*</span></label>
+                        <input type="password" name="password2" id="password2" class="input"
+                               maxlength="72" size="24" />
+                        <p class="galat-teks" id="galat-password2"></p>
+                    </div>
+                </div>
+            </fieldset>
+
+            <p class="persetujuan">
+                <label for="setuju"><input type="checkbox" name="setuju" id="setuju" value="1" />
+                Saya memastikan data yang diisi benar dan laporan yang saya kirim sesuai kondisi sebenarnya.</label>
+                <span class="galat-teks" id="galat-setuju"></span>
+            </p>
+
+            <p class="tombol-daftar">
+                <button type="submit" class="btn">Daftar akun</button>
+            </p>
+        </form>
+
+        <p class="kaki-form">Sudah punya akun? <a href="<?php echo halaman("login"); ?>">Masuk di sini</a>.</p>
+    </div>
+</div>
+
+<script type="text/javascript" src="<?php echo e(aset("js/jquery-3.7.1.min.js")); ?>"></script>
+<script type="text/javascript" src="<?php echo e(aset("js/umum.js")); ?>"></script>
+<script type="text/javascript" src="<?php echo e(aset("js/register.js")); ?>"></script>
+</body>
+</html>

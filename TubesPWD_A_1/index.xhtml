@@ -1,0 +1,179 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SIGAP - Sistem Informasi Gangguan dan Perbaikan Fasilitas UAJY</title>
+    <meta name="description" content="Laporkan gangguan fasilitas kampus Universitas Atma Jaya Yogyakarta dan pantau penanganannya dalam satu tiket." />
+    <link rel="stylesheet" type="text/css" href="<?php echo e(aset("css/index.css")); ?>" />
+</head>
+<body class="halaman-utama">
+
+<div id="kepala-utama">
+    <div class="wadah">
+        <a href="<?php echo halaman("index"); ?>" id="logo-utama">
+            <img src="<?php echo e(aset("images/logo-uajy-horizontal.png")); ?>"
+                 alt="Universitas Atma Jaya Yogyakarta" width="214" height="30" />
+        </a>
+        <ul id="nav-utama">
+            <li><a href="#cara-kerja">Cara kerja</a></li>
+            <li><a href="#peran">Peran</a></li>
+            <li class="masuk-nav"><a href="<?php echo halaman("login"); ?>">Masuk</a></li>
+            <li class="tombol-nav"><a href="<?php echo halaman("register"); ?>">Daftar</a></li>
+        </ul>
+    </div>
+</div>
+
+<div id="pembuka">
+    <div class="wadah">
+        <div class="pembuka-kiri">
+            <h1>Fasilitas kampus, satu tiket.</h1>
+            <p class="pembuka-sub">SIGAP mencatat gangguan fasilitas di lingkungan
+                Universitas Atma Jaya Yogyakarta &#8212; dari laporan pertama sampai
+                pekerjaan ditutup teknisi.</p>
+            <p class="pembuka-aksi">
+                <a class="btn" href="<?php echo halaman("register"); ?>">Buat laporan pertama</a>
+                <a class="tautan-datar" href="<?php echo halaman("login"); ?>">Sudah punya akun</a>
+            </p>
+            <p class="pembuka-catatan">Wajib akun kampus. Setiap tiket menyimpan gedung,
+                lantai, nomor ruang, foto, titik lokasi, dan riwayat penanganan.</p>
+        </div>
+
+        <div class="pembuka-kanan">
+            <div class="foto-pembuka">
+                <img src="<?php echo e(aset("images/kampus-3-hero.jpg")); ?>"
+                     alt="Gedung Kampus III Santo Bonaventura Universitas Atma Jaya Yogyakarta"
+                     width="860" height="1075" />
+                <div class="keterangan-foto">
+                    <span class="label-foto">Kampus III Santo Bonaventura</span>
+                    <span class="kredit-foto">Foto: Jejemrgrtha, CC BY-SA 4.0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bagian" id="cara-kerja">
+    <div class="wadah">
+        <h2>Empat tahap, satu riwayat</h2>
+        <p class="pengantar">Alur yang sama dipakai untuk semua gangguan, dari lampu yang
+            padam sampai lift yang perlu vendor luar.</p>
+
+        <div class="langkah-kerja">
+            <div class="langkah">
+                <h3>Lapor</h3>
+                <p>Pelapor memilih gedung dan lantai, menulis nomor ruang, lalu menjelaskan
+                    gangguan dan prioritasnya. Foto dan titik lokasi membantu teknisi
+                    menemukan masalah.</p>
+            </div>
+            <div class="langkah">
+                <h3>Verifikasi</h3>
+                <p>Admin memeriksa kelengkapan laporan, lalu memverifikasi atau menolak
+                    dengan alasan. Laporan yang sah dapat diambil teknisi.</p>
+            </div>
+            <div class="langkah">
+                <h3>Mulai</h3>
+                <p>Teknisi mengambil tiket terverifikasi. Sejak tombol Mulai
+                    ditekan, tiket tercatat atas nama teknisi tersebut.</p>
+            </div>
+            <div class="langkah">
+                <h3>Selesai</h3>
+                <p>Teknisi menandai pekerjaan selesai dengan catatan. Pelapor melihat
+                    seluruh riwayat penanganan pada halaman tiket.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bagian" id="peran">
+    <div class="wadah">
+        <h2>Tiga pihak, satu alur kerja</h2>
+        <p class="pengantar">Setiap peran melihat layar yang berbeda, tetapi bekerja pada tiket
+            yang sama.</p>
+
+        <div class="peran">
+            <div class="kolom-peran">
+                <h3>Pelapor</h3>
+                <p>Mahasiswa, dosen, dan staf yang menemukan gangguan di ruang kampus.</p>
+                <ul class="fakta">
+                    <li>Membuat laporan dengan foto dan titik lokasi</li>
+                    <li>Memantau status tiket sendiri</li>
+                    <li>Membatalkan tiket yang belum diverifikasi</li>
+                </ul>
+            </div>
+            <div class="kolom-peran">
+                <h3>Teknisi</h3>
+                <p>Petugas teknik yang mengambil tiket terverifikasi.</p>
+                <ul class="fakta">
+                    <li>Melihat tiket terverifikasi</li>
+                    <li>Mengambil tiket dan mencatat pengerjaan</li>
+                    <li>Menandai selesai setelah pekerjaan diuji</li>
+                </ul>
+            </div>
+            <div class="kolom-peran">
+                <h3>Admin Fasilitas</h3>
+                <p>Biro Sarana dan Prasarana yang menjaga data dan alur tiket.</p>
+                <ul class="fakta">
+                    <li>Memverifikasi atau menolak laporan</li>
+                    <li>Mengelola data gedung dan lantai</li>
+                    <li>Mengelola akun dan peran pengguna</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="penutup">
+    <div class="wadah">
+        <div class="plat-putih">
+            <img src="<?php echo e(aset("images/logo-uajy-vertical-stack.png")); ?>"
+                 alt="Universitas Atma Jaya Yogyakarta" width="150" height="74" />
+        </div>
+        <div class="ajakan">
+            <h2>Satu pintu untuk seluruh fasilitas kampus.</h2>
+            <p>Masuk dengan akun kampus untuk membuat tiket baru atau memantau laporan
+                yang sudah Anda kirim.</p>
+            <a class="btn btn-emas" href="<?php echo halaman("login"); ?>">Masuk ke SIGAP</a>
+            <a class="tautan-terang" href="<?php echo halaman("register"); ?>">Daftar akun</a>
+        </div>
+    </div>
+</div>
+
+<div id="kaki-utama">
+    <div class="wadah">
+        <div class="merek-kaki">
+            <img src="<?php echo e(aset("images/logo-uajy.png")); ?>" alt="Lambang Universitas Atma Jaya Yogyakarta" width="30" height="36" />
+            <span class="nama">SIGAP</span>
+            <p>Sistem Informasi Gangguan dan Perbaikan Fasilitas<br />
+               Biro Sarana dan Prasarana, Universitas Atma Jaya Yogyakarta<br />
+               Kampus III, Jl. Babarsari No. 43, Yogyakarta</p>
+            <p class="kredit-foto">Foto: &#8220;Kampus 3 Santo Bonaventura&#8221; oleh Jejemrgrtha,
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>,
+                via Wikimedia Commons.</p>
+        </div>
+        <div class="tautan-kaki">
+            <ul>
+                <li><span class="judul">Aplikasi</span></li>
+                <li><a href="<?php echo halaman("login"); ?>">Masuk</a></li>
+                <li><a href="<?php echo halaman("register"); ?>">Daftar akun</a></li>
+            </ul>
+            <ul>
+                <li><span class="judul">Pelajari</span></li>
+                <li><a href="#cara-kerja">Cara kerja</a></li>
+                <li><a href="#peran">Peran</a></li>
+            </ul>
+        </div>
+        <div class="bersih"></div>
+        <div class="hak">
+            <span class="kiri">&#169; <span id="tahun-kaki">2026</span> Universitas Atma Jaya Yogyakarta.</span>
+            <span class="kanan">Dibangun untuk lingkungan perkuliahan.</span>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="<?php echo e(aset("js/jquery-3.7.1.min.js")); ?>"></script>
+<script type="text/javascript" src="<?php echo e(aset("js/umum.js")); ?>"></script>
+<script type="text/javascript" src="<?php echo e(aset("js/index.js")); ?>"></script>
+</body>
+</html>

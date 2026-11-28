@@ -1,0 +1,111 @@
+                <div class="kepala">
+                    <div class="judul">
+                        <h1>Fasilitas</h1>
+                        <p class="keterangan"><?php echo e($keterangan_halaman); ?></p>
+                    </div>
+                    <div class="aksi">
+                        <a class="btn btn-garis" href="<?php echo halaman("fasilitas"); ?>">Formulir kosong</a>
+                    </div>
+                </div>
+
+                <?php foreach ($pesan_flash as $pesan) { ?>
+                <div class="pesan pesan-<?php echo e($pesan["jenis"]); ?>">
+                    <span class="tanda-pesan">i</span>
+                    <?php echo e($pesan["pesan"]); ?>
+                </div>
+                <?php } ?>
+
+                <div class="baris">
+                    <div class="kolom k-34">
+                        <div class="panel">
+                            <div class="panel-kepala">
+                                <h2><?php echo $edit !== null ? "Ubah fasilitas" : "Tambah fasilitas"; ?></h2>
+                            </div>
+                            <div class="panel-isi">
+                                <form action="<?php echo tindakan("fasilitas"); ?>" method="post"
+                                      id="form-fasilitas">
+                                    <div class="field">
+                                        <?php echo csrf_field(); ?>
+                                        <input type="hidden" name="aksi" id="aksi-simpan" value="simpan" />
+                                        <?php if ($edit !== null) { ?>
+                                        <input type="hidden" name="id" id="id" value="<?php echo (int) $edit["id"]; ?>" />
+                                        <?php } ?>
+                                        <label for="gedung">Gedung <span class="wajib">*</span></label>
+                                        <input type="text" name="gedung" id="gedung" class="input" maxlength="80"
+                                               value="<?php echo $edit !== null ? e($edit["gedung"]) : ""; ?>"
+                                               />
+                                        <p class="galat-teks" id="galat-gedung"></p>
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="lantai">Lantai <span class="wajib">*</span></label>
+                                        <input type="text" name="lantai" id="lantai" class="input" maxlength="20"
+                                               value="<?php echo $edit !== null ? e($edit["lantai"]) : ""; ?>"
+                                               />
+                                        <p class="bantuan">Isi 0 untuk area luar.</p>
+                                        <p class="galat-teks" id="galat-lantai"></p>
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="aktif"><input type="checkbox" name="aktif" id="aktif" value="1"
+                                            <?php echo $edit === null || (int) $edit["aktif"] === 1 ? " checked=\"checked\"" : ""; ?> />
+                                            Fasilitas aktif dan dapat dipilih pelapor</label>
+                                    </div>
+
+                                    <p>
+                                        <button type="submit" class="btn"><?php echo $edit !== null ? "Simpan perubahan" : "Tambah fasilitas"; ?></button>
+                                        <?php if ($edit !== null) { ?>
+                                        <a class="btn btn-garis" href="<?php echo halaman("fasilitas"); ?>">Batal</a>
+                                        <?php } ?>
+                                    </p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kolom k-66">
+                        <div class="panel">
+                            <div class="panel-kepala">
+                                <h2>Daftar fasilitas</h2>
+                                <span class="tautan"><?php echo count($daftar); ?> lokasi</span>
+                            </div>
+                            <div class="gulir-tabel">
+                                <table class="tabel">
+                                    <tr>
+                                        <th>Gedung</th>
+                                        <th>Lantai</th>
+                                        <th class="kanan">Laporan</th>
+                                        <th>Status</th>
+                                        <th></th>
+                                    </tr>
+                                    <?php foreach ($daftar as $fasilitas) { ?>
+                                    <tr>
+                                        <td><span class="utama"><?php echo e($fasilitas["gedung"]); ?></span></td>
+                                        <td><?php echo e($fasilitas["lantai"]); ?></td>
+                                        <td class="kanan"><?php echo (int) $fasilitas["jumlah_laporan"]; ?></td>
+                                        <td>
+                                            <?php if ((int) $fasilitas["aktif"] === 1) { ?>
+                                            <span class="tanda status-selesai"><span class="kotak"></span>Aktif</span>
+                                            <?php } else { ?>
+                                            <span class="tanda status-ditolak"><span class="kotak"></span>Nonaktif</span>
+                                            <?php } ?>
+                                        </td>
+                                        <td class="kanan aksi-baris">
+                                            <a class="tautan-kecil" href="<?php echo halaman("fasilitas"); ?>?edit=<?php echo (int) $fasilitas["id"]; ?>">Ubah</a>
+                                            <form action="<?php echo tindakan("fasilitas"); ?>" method="post"
+                                                  class="form-sebaris" title="Hapus fasilitas ini?">
+                                                <div class="isi-sebaris">
+                                                    <?php echo csrf_field(); ?>
+                                                    <input type="hidden" name="aksi" id="aksi-hapus-<?php echo (int) $fasilitas["id"]; ?>" value="hapus" />
+                                                    <input type="hidden" name="id" id="hapus-<?php echo (int) $fasilitas["id"]; ?>" value="<?php echo (int) $fasilitas["id"]; ?>" />
+                                                    <button type="submit" class="tautan-hapus">Hapus</button>
+                                                </div>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <?php } ?>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>

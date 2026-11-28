@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk - SIGAP UAJY</title>
+    <link rel="stylesheet" type="text/css" href="<?php echo e(aset("css/login.css")); ?>" />
+</head>
+<body class="masuk">
+
+<div id="kerangka-masuk">
+    <div id="panel-merek">
+        <div class="plat">
+            <img src="<?php echo e(aset("images/logo-uajy-vertical-stack.png")); ?>"
+                 alt="Universitas Atma Jaya Yogyakarta" width="148" height="73" />
+        </div>
+        <h2>Satu tiket untuk setiap gangguan fasilitas.</h2>
+        <p>Laporkan kerusakan ruang, listrik, air, atau jaringan kampus dan ikuti
+            penanganannya sampai selesai.</p>
+        <ul class="daftar-cek">
+            <li>Riwayat penanganan terbuka</li>
+            <li>Status tiket yang jelas</li>
+            <li>Foto dan titik lokasi tersimpan</li>
+        </ul>
+        <p class="kaki-panel">SIGAP &#183; Biro Sarana dan Prasarana<br />
+            Universitas Atma Jaya Yogyakarta</p>
+    </div>
+
+    <div id="panel-form">
+        <p class="tautan-beranda"><a href="<?php echo halaman("index"); ?>">&#8592; Kembali ke halaman utama</a></p>
+        <h1>Masuk ke SIGAP</h1>
+        <p class="pembuka">Gunakan akun kampus yang sudah terdaftar.</p>
+
+        <?php foreach ($pesan_flash as $pesan) { ?>
+        <div class="pesan pesan-<?php echo e($pesan["jenis"]); ?>">
+            <span class="tanda-pesan">i</span>
+            <?php echo e($pesan["pesan"]); ?>
+        </div>
+        <?php } ?>
+
+        <form action="<?php echo tindakan("login"); ?>" method="post" id="form-masuk">
+            <div class="field">
+                <?php echo csrf_field(); ?>
+                <label for="username">Username atau email</label>
+                <input type="text" name="username" id="username" class="input"
+                       maxlength="120" size="30" value="" />
+                <p class="galat-teks" id="galat-username"></p>
+            </div>
+
+            <div class="field">
+                <label for="password">Kata sandi</label>
+                <input type="password" name="password" id="password" class="input"
+                       maxlength="72" size="30" />
+                <p class="galat-teks" id="galat-password"></p>
+            </div>
+
+            <p>
+                <button type="submit" class="btn btn-penuh">Masuk</button>
+            </p>
+        </form>
+
+        <?php if (defined("DEMO_LOGIN_CEPAT") && DEMO_LOGIN_CEPAT) { ?>
+        <form action="<?php echo tindakan("login-cepat"); ?>" method="post" class="form-cepat">
+            <?php echo csrf_field(); ?>
+            <span class="label-cepat">Masuk cepat.</span>
+            <div class="opsi-cepat">
+                <button type="submit" name="peran" value="admin" class="btn-cepat">Admin</button>
+                <button type="submit" name="peran" value="teknisi" class="btn-cepat">Teknisi</button>
+                <button type="submit" name="peran" value="pelapor" class="btn-cepat">User</button>
+            </div>
+            <p class="catatan-cepat">Khusus demo.</p>
+        </form>
+        <?php } ?>
+
+        <p class="kaki-form">Belum punya akun? <a href="<?php echo halaman("register"); ?>">Daftar akun baru</a>.</p>
+
+        <div class="akun-contoh">
+            <span class="label-contoh">Akun contoh untuk pengujian</span>
+            <table>
+                <tr><td>Admin</td><td class="mono">admin / admin123</td></tr>
+                <tr><td>Teknisi</td><td class="mono">teknisi / teknisi123</td></tr>
+                <tr><td>Pelapor</td><td class="mono">mahasiswa / mahasiswa123</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="<?php echo e(aset("js/jquery-3.7.1.min.js")); ?>"></script>
+<script type="text/javascript" src="<?php echo e(aset("js/umum.js")); ?>"></script>
+<script type="text/javascript" src="<?php echo e(aset("js/login.js")); ?>"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pemasangan SIGAP</title>
+    <link rel="stylesheet" type="text/css" href="<?php echo e(aset("css/install.css")); ?>" />
+</head>
+<body>
+<div class="pasang">
+    <h1>Pemasangan SIGAP</h1>
+    <p>Halaman ini menyiapkan basis data <strong><?php echo e(DB_NAME); ?></strong> pada MySQL,
+       membuat empat tabel, lalu mengisi data contoh kampus.</p>
+
+    <?php if ($galat !== "") { ?>
+    <div class="catatan">
+        <strong>Pemasangan belum dapat dijalankan.</strong>
+        <p><?php echo e($galat); ?></p>
+    </div>
+    <?php } ?>
+
+    <?php if (count($log) > 0) { ?>
+    <div class="catatan">
+        <strong>Hasil pemasangan</strong>
+        <ul>
+            <?php foreach ($log as $baris) { ?>
+            <li><?php echo e($baris); ?></li>
+            <?php } ?>
+        </ul>
+    </div>
+    <?php } ?>
+
+    <?php if ($sebagian && !$ulang) { ?>
+    <div class="catatan">
+        <strong>Basis data terpasang sebagian.</strong>
+        <p>Tabel inti yang tersisa tidak lengkap. Pemasangan ulang diperlukan agar
+           data demo konsisten; tindakan ini menghapus tabel inti yang ada.</p>
+        <p><a href="<?php echo tindakan("install"); ?>?ulang=1">Pasang ulang basis data</a></p>
+    </div>
+    <?php } ?>
+
+    <?php if ($terpasang && !$jalankan) { ?>
+    <div class="catatan">
+        <strong>Basis data sudah terpasang.</strong>
+        <p>Akun contoh dapat dipakai untuk masuk:</p>
+        <table>
+            <tr><th>Peran</th><th>Username</th><th>Kata sandi</th></tr>
+            <tr><td>Admin Fasilitas</td><td>admin</td><td>admin123</td></tr>
+            <tr><td>Teknisi</td><td>teknisi</td><td>teknisi123</td></tr>
+            <tr><td>Pelapor</td><td>mahasiswa</td><td>mahasiswa123</td></tr>
+        </table>
+        <p><a href="<?php echo tindakan("install"); ?>?ulang=1">Pasang ulang dan isi ulang data contoh</a></p>
+        <p><a href="<?php echo halaman("login"); ?>">Buka halaman masuk</a> &middot; <a href="<?php echo halaman("index"); ?>">Halaman utama</a></p>
+    </div>
+    <?php } ?>
+
+    <?php if ($bisa_pasang && ((!$terpasang && !$sebagian) || $ulang)) { ?>
+    <form action="<?php echo tindakan("install") . ($ulang ? "?ulang=1" : ""); ?>" id="form-pasang" method="post">
+        <p>
+            <?php echo csrf_field(); ?>
+            <input type="hidden" name="pasang" id="pasang" value="1" />
+            <input type="hidden" name="konfirmasi" id="konfirmasi-pasang"
+                   value="<?php echo $ulang ? "Pemasangan ulang menghapus seluruh data yang ada. Lanjutkan?" : ""; ?>" />
+            <button type="submit" class="btn btn-utama"><?php echo $ulang ? "Pasang ulang basis data" : "Pasang basis data sekarang"; ?></button>
+        </p>
+        <?php if ($ulang) { ?>
+        <p class="teks-kecil">Pemasangan ulang menghapus seluruh laporan, riwayat, fasilitas, dan akun yang ada.</p>
+        <?php } ?>
+    </form>
+    <?php } ?>
+
+    <div class="catatan">
+        <strong>Setelah selesai</strong>
+        <p>Hapus atau lindungi berkas <span class="kode">install.php</span> dan <span class="kode">install.xhtml</span> agar tidak dapat dijalankan
+           ulang oleh orang lain.</p>
+    </div>
+</div>
+<script type="text/javascript" src="<?php echo e(aset("js/jquery-3.7.1.min.js")); ?>"></script>
+<script type="text/javascript" src="<?php echo e(aset("js/umum.js")); ?>"></script>
+<script type="text/javascript" src="<?php echo e(aset("js/install.js")); ?>"></script>
+</body>
+</html>

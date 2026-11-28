@@ -1,0 +1,127 @@
+                <div class="kepala">
+                    <div class="judul">
+                        <h1>Laporan baru</h1>
+                        <p class="keterangan"><?php echo e($keterangan_halaman); ?></p>
+                    </div>
+                    <div class="aksi">
+                        <a class="btn btn-garis" href="<?php echo halaman("laporan"); ?>">Kembali ke daftar</a>
+                    </div>
+                </div>
+
+                <?php foreach ($pesan_flash as $pesan) { ?>
+                <div class="pesan pesan-<?php echo e($pesan["jenis"]); ?>">
+                    <span class="tanda-pesan">i</span>
+                    <?php echo e($pesan["pesan"]); ?>
+                </div>
+                <?php } ?>
+
+                <form action="<?php echo tindakan("laporan-baru"); ?>" method="post"
+                      id="form-laporan">
+
+                    <div class="baris">
+                        <?php echo csrf_field(); ?>
+                        <div class="kolom k-66">
+                            <fieldset>
+                                <legend>Gangguan</legend>
+                                <p class="bantuan-legend">Pilih fasilitas yang paling dekat dengan lokasi gangguan.</p>
+
+                                <div class="field">
+                                    <label for="fasilitas_id">Gedung dan lantai <span class="wajib">*</span></label>
+                                    <select name="fasilitas_id" id="fasilitas_id" class="select">
+                                        <option value="" selected="selected">Pilih gedung dan lantai</option>
+                                        <?php foreach ($kelompok as $gedung => $isi) { ?>
+                                        <optgroup label="<?php echo e($gedung); ?>">
+                                            <?php foreach ($isi as $fasilitas) { ?>
+                                            <option value="<?php echo (int) $fasilitas["id"]; ?>"<?php echo $pilih_fasilitas === (int) $fasilitas["id"] ? " selected=\"selected\"" : ""; ?>>
+                                                <?php echo e($gedung); ?> &#8212; lantai <?php echo e($fasilitas["lantai"]); ?>
+
+                                            </option>
+                                            <?php } ?>
+                                        </optgroup>
+                                        <?php } ?>
+                                    </select>
+                                    <p class="galat-teks" id="galat-fasilitas"></p>
+                                </div>
+
+                                <div class="field">
+                                    <label for="nomor_ruang">Nomor ruang <span class="wajib">*</span></label>
+                                    <textarea name="nomor_ruang" id="nomor_ruang" class="textarea" rows="2" cols="60"></textarea>
+                                    <p class="bantuan">Contoh: TA-201, ruang server, atau area parkir timur.</p>
+                                    <p class="galat-teks" id="galat-nomor-ruang"></p>
+                                </div>
+
+                                <div class="field">
+                                    <label for="prioritas">Prioritas <span class="wajib">*</span></label>
+                                    <input type="text" name="prioritas" id="prioritas" class="input"
+                                           maxlength="30" size="30" />
+                                    <p class="bantuan">Isi bebas, misalnya: Rendah, Normal, Tinggi, atau Segera.</p>
+                                    <p class="galat-teks" id="galat-prioritas"></p>
+                                </div>
+
+                                <div class="field">
+                                    <label for="judul">Judul laporan <span class="wajib">*</span></label>
+                                    <input type="text" name="judul" id="judul" class="input"
+                                           maxlength="140" size="50" />
+                                    <p class="bantuan">Tuliskan gangguan dan lokasinya dalam satu kalimat singkat.</p>
+                                    <p class="galat-teks" id="galat-judul"></p>
+                                </div>
+
+                                <div class="field">
+                                    <label for="deskripsi">Uraian kondisi <span class="wajib">*</span></label>
+                                    <textarea name="deskripsi" id="deskripsi" class="textarea" rows="6" cols="60"></textarea>
+                                    <p class="bantuan">Sebutkan sejak kapan, bagian mana yang rusak, dan dampaknya.
+                                        <span id="hitung-deskripsi">0 karakter</span></p>
+                                    <p class="galat-teks" id="galat-deskripsi"></p>
+                                </div>
+
+                                <div class="field">
+                                    <label for="foto">Foto kondisi (opsional)</label>
+                                    <input type="file" name="foto" id="foto" class="unggah"
+                                           accept="image/jpeg,image/png,image/gif,image/webp"
+                                           disabled="disabled" />
+                                    <p class="bantuan">Fitur foto belum tersedia.</p>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="kolom k-34">
+                            <fieldset>
+                                <legend>Lokasi</legend>
+                                <p class="bantuan-legend">Koordinat membantu teknisi menemukan titik gangguan.</p>
+
+                                <div class="field">
+                                    <label for="lat">Koordinat</label>
+                                    <input type="text" name="lat" id="lat" class="input input-baca"
+                                           value="" maxlength="20" readonly="readonly" disabled="disabled" />
+                                    <input type="text" name="lng" id="lng" class="input input-baca"
+                                           value="" maxlength="20" readonly="readonly" disabled="disabled" />
+                                    <p class="bantuan">Fitur lokasi belum tersedia.</p>
+                                </div>
+
+                                <p class="tombol-lokasi">
+                                    <button type="button" id="ambil-lokasi" class="btn btn-garis btn-penuh"
+                                            disabled="disabled">
+                                        Ambil lokasi saat ini
+                                    </button>
+                                </p>
+
+                                <p class="status-lokasi" id="status-lokasi">Fitur lokasi belum tersedia.</p>
+                                <p class="tautan-peta" id="tautan-peta"></p>
+                            </fieldset>
+
+                            <div class="kotak-ingat">
+                                <strong>Sebelum mengirim</strong>
+                                <ul class="fakta">
+                                    <li>Pastikan gedung, lantai, dan nomor ruang benar.</li>
+                                    <li>Satu tiket untuk satu gangguan.</li>
+                                    <li>Laporan palsu dapat dinonaktifkan admin.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="kirim-laporan">
+                        <button type="submit" class="btn">Kirim laporan</button>
+                        <a class="btn btn-garis" href="<?php echo halaman("laporan"); ?>">Batal</a>
+                    </p>
+                </form>

@@ -1,0 +1,131 @@
+                <div class="kepala">
+                    <div class="judul">
+                        <h1>Profil</h1>
+                        <p class="keterangan"><?php echo e($keterangan_halaman); ?></p>
+                    </div>
+                </div>
+
+                <?php foreach ($pesan_flash as $pesan) { ?>
+                <div class="pesan pesan-<?php echo e($pesan["jenis"]); ?>">
+                    <span class="tanda-pesan">i</span>
+                    <?php echo e($pesan["pesan"]); ?>
+                </div>
+                <?php } ?>
+
+                <div class="baris">
+                    <div class="kolom k-66">
+                        <div class="panel">
+                            <div class="panel-kepala">
+                                <h2>Data akun</h2>
+                                <span class="tautan">Diperbarui <?php echo e(tanggal_indo($pengguna["dibuat"], false)); ?></span>
+                            </div>
+                            <div class="panel-isi">
+                                <form action="<?php echo tindakan("profil"); ?>" method="post"
+                                      id="form-profil">
+                                    <div class="dua-kolom">
+                                        <div class="field">
+                                            <?php echo csrf_field(); ?>
+                                            <input type="hidden" name="aksi" id="aksi-simpan" value="simpan" />
+                                            <label for="nama">Nama lengkap <span class="wajib">*</span></label>
+                                            <input type="text" name="nama" id="nama" class="input"
+                                                   maxlength="100" size="30" value="<?php echo e($pengguna["nama"]); ?>" />
+                                            <p class="galat-teks" id="galat-nama"></p>
+                                        </div>
+                                        <div class="field">
+                                            <label for="username">Username</label>
+                                            <input type="text" name="username" id="username" class="input input-baca"
+                                                   value="<?php echo e($pengguna["username"]); ?>" readonly="readonly" />
+                                            <p class="bantuan">Username tidak dapat diubah.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="email">Email <span class="wajib">*</span></label>
+                                        <input type="text" name="email" id="email" class="input"
+                                               maxlength="120" size="30" value="<?php echo e($pengguna["email"]); ?>" />
+                                        <p class="galat-teks" id="galat-email"></p>
+                                    </div>
+
+                                    <fieldset>
+                                        <legend>Foto profil</legend>
+                                        <p class="bantuan-legend">Unggah foto profil belum tersedia.</p>
+                                        <div class="field">
+                                            <label for="foto">Pilih gambar baru</label>
+                                            <input type="file" name="foto" id="foto" class="unggah"
+                                                   accept="image/jpeg,image/png,image/gif,image/webp"
+                                                   disabled="disabled" />
+                                        </div>
+                                    </fieldset>
+
+                                    <p class="simpan-profil">
+                                        <button type="submit" class="btn">Simpan data profil</button>
+                                        <a class="btn btn-garis" href="<?php echo halaman("laporan"); ?>">Batal</a>
+                                    </p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kolom k-34">
+                        <div class="panel">
+                            <div class="panel-kepala">
+                                <h2>Ringkasan akun</h2>
+                            </div>
+                            <div class="panel-isi profil-ringkas">
+                                <div class="foto-besar">
+                                    <?php if ($pengguna["foto"] !== null && $pengguna["foto"] !== "") { ?>
+                                    <img src="<?php echo e(foto_url($pengguna["foto"])); ?>"
+                                         alt="Foto profil <?php echo e($pengguna["nama"]); ?>"
+                                         width="76" height="76" class="avatar-besar bulat" />
+                                    <?php } else { ?>
+                                    <span class="avatar avatar-besar"><?php echo e(inisial($pengguna["nama"])); ?></span>
+                                    <?php } ?>
+                                </div>
+                                <h3><?php echo e($pengguna["nama"]); ?></h3>
+                                <p class="peran-akun"><?php echo e(peran_label($pengguna["role"])); ?></p>
+                                <ul class="meta">
+                                    <?php if ($pengguna["role"] === "teknisi") { ?>
+                                    <li><span class="k">Tugas</span><span class="v"><?php echo (int) $jumlah_tugas; ?> tiket</span></li>
+                                    <?php } else { ?>
+                                    <li><span class="k">Laporan</span><span class="v"><?php echo (int) $jumlah_laporan; ?> tiket</span></li>
+                                    <?php } ?>
+                                    <li><span class="k">Bergabung</span><span class="v"><?php echo e(tanggal_indo($pengguna["dibuat"], false)); ?></span></li>
+                                    <li><span class="k">Status</span><span class="v"><?php echo (int) $pengguna["aktif"] === 1 ? "Aktif" : "Nonaktif"; ?></span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-kepala">
+                                <h2>Kata sandi</h2>
+                            </div>
+                            <div class="panel-isi">
+                                <form action="<?php echo tindakan("profil"); ?>" method="post"
+                                      id="form-sandi">
+                                    <div class="field">
+                                        <?php echo csrf_field(); ?>
+                                        <input type="hidden" name="aksi" id="aksi-sandi" value="sandi" />
+                                        <label for="sandi_lama">Kata sandi sekarang <span class="wajib">*</span></label>
+                                        <input type="password" name="sandi_lama" id="sandi_lama" class="input"
+                                               maxlength="72" size="24" />
+                                        <p class="galat-teks" id="galat-sandi-lama"></p>
+                                    </div>
+                                    <div class="field">
+                                        <label for="sandi_baru">Kata sandi baru <span class="wajib">*</span></label>
+                                        <input type="password" name="sandi_baru" id="sandi_baru" class="input"
+                                               maxlength="72" size="24" />
+                                        <p class="bantuan">Minimal 8 karakter.</p>
+                                        <p class="galat-teks" id="galat-sandi-baru"></p>
+                                    </div>
+                                    <div class="field">
+                                        <label for="sandi_ulang">Ulangi kata sandi baru <span class="wajib">*</span></label>
+                                        <input type="password" name="sandi_ulang" id="sandi_ulang" class="input"
+                                               maxlength="72" size="24" />
+                                        <p class="galat-teks" id="galat-sandi-ulang"></p>
+                                    </div>
+                                    <p><button type="submit" class="btn btn-penuh">Ubah kata sandi</button></p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>

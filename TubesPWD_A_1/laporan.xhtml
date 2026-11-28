@@ -1,0 +1,135 @@
+                <div class="kepala">
+                    <div class="judul">
+                        <h1>Laporan</h1>
+                        <p class="keterangan"><?php echo e($keterangan_halaman); ?></p>
+                    </div>
+                    <?php if ($bisa_buat) { ?>
+                    <div class="aksi">
+                        <a class="btn" href="<?php echo halaman("laporan-baru"); ?>">Laporan baru</a>
+                    </div>
+                    <?php } ?>
+                </div>
+
+                <?php foreach ($pesan_flash as $pesan) { ?>
+                <div class="pesan pesan-<?php echo e($pesan["jenis"]); ?>">
+                    <span class="tanda-pesan">i</span>
+                    <?php echo e($pesan["pesan"]); ?>
+                </div>
+                <?php } ?>
+
+                <div class="strip<?php echo $peran === "teknisi" ? " tiga" : ""; ?>">
+                    <?php if ($peran === "teknisi") { ?>
+                    <div class="sel">
+                        <span class="label">Antrian</span>
+                        <span class="nilai">&mdash;</span>
+                    </div>
+                    <div class="sel">
+                        <span class="label">Dikerjakan</span>
+                        <span class="nilai">&mdash;</span>
+                    </div>
+                    <div class="sel">
+                        <span class="label">Selesai</span>
+                        <span class="nilai">&mdash;</span>
+                    </div>
+                    <?php } else { ?>
+                    <div class="sel">
+                        <span class="label">Baru</span>
+                        <span class="nilai">&mdash;</span>
+                    </div>
+                    <div class="sel">
+                        <span class="label">Diverifikasi</span>
+                        <span class="nilai">&mdash;</span>
+                    </div>
+                    <div class="sel">
+                        <span class="label">Dikerjakan</span>
+                        <span class="nilai">&mdash;</span>
+                    </div>
+                    <div class="sel">
+                        <span class="label">Selesai</span>
+                        <span class="nilai">&mdash;</span>
+                    </div>
+                    <?php } ?>
+                </div>
+
+                <div class="tab">
+                    <a href="#" class="pilih">Semua <span class="jumlah-tab">&mdash;</span></a>
+                    <a href="#">Aktif <span class="jumlah-tab">&mdash;</span></a>
+                    <a href="#">Selesai <span class="jumlah-tab">&mdash;</span></a>
+                    <?php if ($peran !== "teknisi") { ?>
+                    <a href="#">Ditolak <span class="jumlah-tab">&mdash;</span></a>
+                    <?php } ?>
+                </div>
+
+                <form action="<?php echo halaman("laporan"); ?>" method="get" class="penyaring" id="form-saring">
+                    <div class="field">
+                        <label for="q">Cari</label>
+                        <input type="text" name="q" id="q" class="input cari" maxlength="80"
+                               disabled="disabled" />
+                    </div>
+
+                    <div class="tombol">
+                        <button type="submit" class="btn btn-kecil btn-garis" disabled="disabled">Cari</button>
+                        <a class="tautan-reset" href="<?php echo halaman("laporan"); ?>">Atur ulang</a>
+                    </div>
+
+                    <div class="hitung"><?php echo (int) $jumlah; ?> tiket ditemukan</div>
+                </form>
+
+                <div class="gulir-tabel">
+                    <table class="tabel tabel-daftar">
+                        <tr>
+                            <th>Tiket</th>
+                            <th>Lokasi</th>
+                            <th><?php echo $peran === "pelapor" ? "Teknisi" : "Pelapor"; ?></th>
+                            <th>Prioritas</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+
+                        <?php if (count($daftar) === 0) { ?>
+                        <tr>
+                            <td colspan="6">
+                                <div class="kosong">
+                                    <strong>Tidak ada tiket pada penyaring ini.</strong>
+                                    Coba kata kunci lain<?php echo $bisa_buat ? ", atau buat laporan baru." : "."; ?>
+                                    <?php if ($bisa_buat) { ?>
+                                    <br />
+                                    <a class="btn" href="<?php echo halaman("laporan-baru"); ?>">Buat laporan</a>
+                                    <?php } ?>
+                                </div>
+                            </td>
+                        </tr>
+                        <?php } ?>
+
+                        <?php foreach ($daftar as $laporan) { ?>
+                        <tr>
+                            <td>
+                                <a class="utama" href="<?php echo halaman("laporan-detail"); ?>?id=<?php echo (int) $laporan["id"]; ?>"><?php echo e($laporan["judul"]); ?></a>
+                                <span class="kode"><?php echo e($laporan["kode"]); ?></span>
+                            </td>
+                            <td>
+                                <?php echo $laporan["gedung"] !== null ? e($laporan["gedung"]) : "Lokasi tidak tercatat"; ?>
+                                <span class="sub-baris">Lantai <?php echo e($laporan["lantai"]); ?> &#183; <?php echo e($laporan["nomor_ruang"]); ?></span>
+                            </td>
+                            <td>
+                                <?php
+                                if ($peran === "pelapor") {
+                                    echo $laporan["nama_teknisi"] !== null ? e($laporan["nama_teknisi"]) : "<span class=\"teks-redup\">Belum ada teknisi</span>";
+                                } else {
+                                    echo e($laporan["nama_pelapor"]);
+                                }
+                                ?>
+                            </td>
+                            <td><?php echo e($laporan["prioritas"]); ?></td>
+                            <td>
+                                <span class="tanda <?php echo status_kelas($laporan["status"]); ?>">
+                                    <span class="kotak"></span><?php echo status_label($laporan["status"]); ?>
+                                </span>
+                            </td>
+                            <td class="kanan">
+                                <a class="btn btn-kecil btn-garis" href="<?php echo halaman("laporan-detail"); ?>?id=<?php echo (int) $laporan["id"]; ?>">Buka</a>
+                            </td>
+                        </tr>
+                        <?php } ?>
+                    </table>
+                </div>
